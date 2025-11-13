@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF結合ツール</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📄 PDF結合ツール</h1>
+        <p class="description">複数のPDFファイルをブラウザ上で結合できます（サーバーにアップロードせず、お使いのブラウザ内で完結します）</p>
+        
+        <!-- ドラッグ&ドロップエリア -->
+        <div id="dropZone" class="drop-zone">
+            <div class="drop-zone-content">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p>PDFファイルをドラッグ&ドロップ</p>
+                <p class="sub-text">または</p>
+                <button id="selectBtn" class="select-btn">ファイルを選択</button>
+                <input type="file" id="fileInput" accept=".pdf" multiple style="display: none;">
+            </div>
+        </div>
+
+        <!-- ファイルリスト -->
+        <div id="fileListContainer" class="file-list-container" style="display: none;">
+            <h2>追加されたファイル</h2>
+            <ul id="fileList" class="file-list"></ul>
+            <div class="action-buttons">
+                <button id="clearBtn" class="btn btn-secondary">すべてクリア</button>
+                <button id="mergeBtn" class="btn btn-primary">PDFを結合</button>
+            </div>
+        </div>
+
+        <!-- 進行状況 -->
+        <div id="progressContainer" class="progress-container" style="display: none;">
+            <p id="progressText">結合中...</p>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF-lib ライブラリ -->
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <!-- PDF.js ライブラリ (プレビュー用) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script>
+        // PDF.js workerの設定
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

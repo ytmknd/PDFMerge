@@ -85,6 +85,13 @@ h1 {
     background: #5568d3;
 }
 
+.privacy-notice {
+    color: rgba(255, 255, 255, 0.85);
+    text-align: center;
+    margin-top: 20px;
+    font-size: 0.95rem;
+}
+
 /* ファイルリスト */
 .file-list-container {
     background: white;
